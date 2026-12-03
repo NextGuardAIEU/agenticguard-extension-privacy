@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for the AgenticGuard AI Prompt Capture browser extension.">
+  <title>AgenticGuard extension privacy policy</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; color: #172433; background: #f5f8fc; font-size: 16px; line-height: 1.65; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+    .eyebrow { color: #175f92; font-size: .9rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; margin: .4rem 0 1rem; }
+    h2 { font-size: 1.35rem; line-height: 1.3; margin-top: 2.4rem; }
+    .date { color: #526579; }
+    code { background: #e8eef5; padding: .08rem .3rem; border-radius: .2rem; overflow-wrap: anywhere; }
+    article { background: white; border: 1px solid #dfe7ef; border-radius: 12px; padding: 8px 32px 32px; box-shadow: 0 8px 28px rgba(21, 43, 69, .04); }
+    @media (max-width: 600px) { main { padding: 28px 16px 48px; } article { padding: 4px 20px 24px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">AgenticGuard</p>
+    <h1>AI Prompt Capture extension privacy policy</h1>
+    <p class="date">Last updated: 3 December 2026</p>
+    <article>
+      <p>This policy describes version 0.4.1 of the AgenticGuard AI Prompt Capture browser extension distributed for use with an installed AgenticGuard endpoint service. The organization that deploys AgenticGuard controls which users receive the extension and the endpoint service. Contact that organization's administrator for its applicable retention period and to request access to or deletion of a capture.</p>
+
+      <h2>What the extension captures</h2>
+      <p>The extension observes attempted submissions in the top-level page on Claude (<code>claude.ai</code>), ChatGPT (<code>chatgpt.com</code>), Gemini (<code>gemini.google.com</code>), Z.ai (<code>z.ai</code>), and Google Search or Google AI Mode on <code>google.com</code> and <code>google.es</code>. It may capture text entered in a supported prompt or search composer when the user submits it. A capture records an <strong>attempt</strong>; it does not establish that the website received or processed the prompt. The extension does not monitor searches typed into the browser address bar.</p>
+      <p>For files selected, dropped, or pasted into a supported page, the extension may capture each file's name, reported size, media type, and some original file bytes. It captures at most ten files and a total of 1 MiB of file bytes per submission. Larger files can be partial; if a file cannot be read, only its metadata is sent. Prompt text is limited to 64,000 characters. Prompts and files can contain personal communications, names, credentials, health or financial information, and other sensitive content that a user chooses to submit.</p>
+      <p>Each event also includes the website provider and origin, browser name, browser tab ID, capture time, a random event ID, and an attempted-submission status. This signing build does not inspect account sessions to identify the signed-in user, record the full browser user-agent string, or collect browsing history outside the listed sites and supported submission paths.</p>
+
+      <h2>How the data is used and shared</h2>
+      <p>The extension sends each capture through the browser's native-messaging interface to the AgenticGuard service installed on the same computer. It does not send captures directly to a remote server and does not keep a browser-side copy or retry queue in this build. If the local service is unavailable, the capture is not delivered and the extension displays a <code>!</code> badge.</p>
+      <p>The local service stores accepted captures in an endpoint SQLite database for security monitoring. When the deploying organization has configured the AgenticGuard sync worker, accepted captures are eligible for upload to the organization's AgenticGuard backend through OVHcloud Object Storage. This can include the captured prompt and attachment bytes. Authorized personnel of the deploying organization can use the backend for security investigation. OVHcloud provides infrastructure for storage and processing. The data is not used by the extension for advertising or profiling.</p>
+      <p>This extension's code does not contain advertising or analytics SDKs. Its website permissions are used to detect supported submissions, and <code>nativeMessaging</code> is used to deliver captures to the installed local service.</p>
+
+      <h2>Retention and deletion</h2>
+      <p>The local native host removes browser-extension events older than seven days after they have been uploaded or marked ineligible for upload. Events still awaiting upload remain on the endpoint so the configured worker can retry them. Backend retention depends on the deploying organization's configuration and agreement; ask that organization for the applicable period. Deleting the extension alone does not delete captures already accepted by the endpoint or backend.</p>
+      <p>To request access to, correction of, or deletion of a capture, contact the administrator of the organization that installed AgenticGuard. The administrator can route the request to the AgenticGuard operator where needed.</p>
+
+      <h2>Changes</h2>
+      <p>If the extension's data practices change, this policy and the relevant browser-store disclosures will be updated before the changed version is distributed.</p>
+    </article>
+  </main>
+</body>
+</html>
